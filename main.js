@@ -8,7 +8,8 @@
      5. Speed Bar — animate bento feature bar on reveal
      6. Back-To-Top — visibility + click handler
      7. Stat Counter — animated number roll-up
-     8. Init
+     8. Theme Toggle — dark/light mode
+     9. Init
 ================================================================ */
 
 'use strict';
@@ -17,15 +18,14 @@
    1. NAVIGATION
 ---------------------------------------------------------------- */
 const Nav = (() => {
-  const navbar      = document.getElementById('navbar');
-  const hamburger   = document.getElementById('hamburger');
+  const navbar       = document.getElementById('navbar');
+  const hamburger    = document.getElementById('hamburger');
   const mobileDrawer = document.getElementById('mobileDrawer');
-  const drawerLinks = document.querySelectorAll('.drawer-link, .drawer-cta');
+  const drawerLinks  = document.querySelectorAll('.drawer-link, .drawer-cta');
 
   let lastScrollY = 0;
   let drawerOpen  = false;
 
-  /** Add .scrolled class once user scrolls past 60px */
   function handleScroll() {
     const scrollY = window.scrollY;
     if (scrollY > 60) {
@@ -56,16 +56,12 @@ const Nav = (() => {
     drawerOpen ? closeDrawer() : openDrawer();
   }
 
-  /** Close drawer when any nav link inside it is clicked */
   function handleDrawerLinks() {
     drawerLinks.forEach(link => {
-      link.addEventListener('click', () => {
-        closeDrawer();
-      });
+      link.addEventListener('click', () => closeDrawer());
     });
   }
 
-  /** Close drawer when clicking outside of it */
   function handleOutsideClick(e) {
     if (drawerOpen && !mobileDrawer.contains(e.target) && !hamburger.contains(e.target)) {
       closeDrawer();
@@ -74,13 +70,10 @@ const Nav = (() => {
 
   function init() {
     if (!navbar || !hamburger || !mobileDrawer) return;
-
     window.addEventListener('scroll', handleScroll, { passive: true });
     hamburger.addEventListener('click', toggleDrawer);
     handleDrawerLinks();
     document.addEventListener('click', handleOutsideClick);
-
-    // Run once on load in case page is scrolled
     handleScroll();
   }
 
@@ -91,7 +84,7 @@ const Nav = (() => {
    2. SCROLL REVEAL (IntersectionObserver)
 ---------------------------------------------------------------- */
 const ScrollReveal = (() => {
-  const THRESHOLD = 0.12;
+  const THRESHOLD   = 0.1;
   const ROOT_MARGIN = '0px 0px -40px 0px';
 
   let observer;
@@ -100,16 +93,13 @@ const ScrollReveal = (() => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         entry.target.classList.add('visible');
-        // Once visible, stop observing (one-shot animation)
         observer.unobserve(entry.target);
       }
     });
   }
 
   function init() {
-    // Skip if browser doesn't support IntersectionObserver
     if (!('IntersectionObserver' in window)) {
-      // Immediately show all elements as fallback
       document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
       return;
     }
@@ -119,13 +109,11 @@ const ScrollReveal = (() => {
       rootMargin: ROOT_MARGIN,
     });
 
-    // Observe all .reveal elements
     document.querySelectorAll('.reveal').forEach((el, index) => {
-      // Add staggered transition delay based on siblings
       const siblings = el.parentElement.querySelectorAll('.reveal');
       const position = Array.from(siblings).indexOf(el);
       if (siblings.length > 1 && position > 0) {
-        const delay = Math.min(position * 80, 400); // cap at 400ms
+        const delay = Math.min(position * 80, 400);
         el.style.transitionDelay = `${delay}ms`;
       }
       observer.observe(el);
@@ -154,19 +142,16 @@ const FAQ = (() => {
     const btn    = item.querySelector('.faq-question');
     const answer = item.querySelector('.faq-answer');
     btn.setAttribute('aria-expanded', 'true');
-    // Set maxHeight to scrollHeight to animate open
     answer.style.maxHeight = answer.scrollHeight + 'px';
   }
 
   function handleClick(e) {
-    const btn  = e.currentTarget;
-    const item = btn.closest('.faq-item');
+    const btn        = e.currentTarget;
+    const item       = btn.closest('.faq-item');
     const isExpanded = btn.getAttribute('aria-expanded') === 'true';
 
-    // Close all first (accordion behavior)
     closeAll();
 
-    // If it was closed, now open it
     if (!isExpanded) {
       openItem(item);
     }
@@ -175,9 +160,7 @@ const FAQ = (() => {
   function init() {
     faqItems.forEach(item => {
       const btn = item.querySelector('.faq-question');
-      if (btn) {
-        btn.addEventListener('click', handleClick);
-      }
+      if (btn) btn.addEventListener('click', handleClick);
     });
   }
 
@@ -188,17 +171,15 @@ const FAQ = (() => {
    4. ECOSYSTEM TABS
 ---------------------------------------------------------------- */
 const EcosystemTabs = (() => {
-  const tabs        = document.querySelectorAll('.eco-tab');
-  const grid        = document.getElementById('ecosystemGrid');
-  const allCards    = grid ? grid.querySelectorAll('.partner-card') : [];
+  const tabs     = document.querySelectorAll('.eco-tab');
+  const grid     = document.getElementById('ecosystemGrid');
+  const allCards = grid ? grid.querySelectorAll('.partner-card') : [];
 
   function showCategory(category) {
     allCards.forEach(card => {
       if (card.dataset.category === category) {
         card.style.display = '';
-        // Re-trigger reveal animation for newly shown cards
         card.classList.remove('visible');
-        // Small delay before re-observing
         setTimeout(() => {
           card.style.opacity   = '';
           card.style.transform = '';
@@ -208,15 +189,12 @@ const EcosystemTabs = (() => {
       }
     });
 
-    // Re-observe visible cards so animations fire again
     if ('IntersectionObserver' in window) {
       const visibleCards = grid.querySelectorAll('.partner-card:not([style*="display: none"])');
       visibleCards.forEach((card, i) => {
         card.classList.remove('visible');
         card.style.transitionDelay = `${i * 80}ms`;
-        // Trigger layout, then re-add to observer
         requestAnimationFrame(() => {
-          // Manually trigger since we're already past the fold
           const rect = card.getBoundingClientRect();
           if (rect.top < window.innerHeight) {
             card.classList.add('visible');
@@ -230,7 +208,6 @@ const EcosystemTabs = (() => {
     const clickedTab = e.currentTarget;
     const category   = clickedTab.dataset.tab;
 
-    // Update active state
     tabs.forEach(tab => tab.classList.remove('active'));
     clickedTab.classList.add('active');
 
@@ -239,10 +216,7 @@ const EcosystemTabs = (() => {
 
   function init() {
     if (!grid) return;
-
-    tabs.forEach(tab => {
-      tab.addEventListener('click', handleTabClick);
-    });
+    tabs.forEach(tab => tab.addEventListener('click', handleTabClick));
   }
 
   return { init };
@@ -250,7 +224,6 @@ const EcosystemTabs = (() => {
 
 /* ----------------------------------------------------------------
    5. SPEED BAR ANIMATION
-   Triggers the bento card's speed bar fill when it enters viewport
 ---------------------------------------------------------------- */
 const SpeedBar = (() => {
   function init() {
@@ -260,7 +233,6 @@ const SpeedBar = (() => {
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
-          // Animate to 78% (representing ~48h vs max)
           entry.target.style.width = '78%';
           observer.unobserve(entry.target);
         }
@@ -304,29 +276,16 @@ const BackToTop = (() => {
 
 /* ----------------------------------------------------------------
    7. STAT COUNTER — animated number roll-up
-   Fires when the stat bar enters the viewport
 ---------------------------------------------------------------- */
 const StatCounter = (() => {
   const statsBar = document.querySelector('.hero-stats-bar');
 
-  /**
-   * Easing: easeOutCubic
-   * @param {number} t - progress 0..1
-   * @returns {number}
-   */
   function easeOut(t) {
     return 1 - Math.pow(1 - t, 3);
   }
 
-  /**
-   * Animate a single number element from 0 to its target value.
-   * @param {Element} el     - the element containing the number
-   * @param {number}  target - the numeric end value
-   * @param {string}  suffix - e.g. "+", "%", "h", "M+"
-   * @param {string}  prefix - e.g. "$"
-   */
   function animateNumber(el, target, suffix, prefix) {
-    const DURATION = 1800; // ms
+    const DURATION = 1800;
     const startTime = performance.now();
 
     function step(now) {
@@ -349,25 +308,20 @@ const StatCounter = (() => {
   function runCounters() {
     const statNumbers = document.querySelectorAll('.stat-number');
     statNumbers.forEach(statEl => {
-      // Find the suffix span inside the stat-number
       const suffixEl = statEl.querySelector('.stat-plus');
       if (!suffixEl) return;
 
-      // Read the raw text (number only) and the suffix text
-      // Clone the element to read just the text node
-      const clone     = statEl.cloneNode(true);
+      const clone   = statEl.cloneNode(true);
       clone.querySelector('.stat-plus').remove();
-      const rawText   = clone.textContent.trim();
-      const suffix    = suffixEl.textContent;
+      const rawText = clone.textContent.trim();
+      const suffix  = suffixEl.textContent;
 
-      // Strip non-numeric chars from raw text to get prefix + number
-      const prefix    = rawText.replace(/[\d.]+/, '').replace(/\s/g, '');
-      const numStr    = rawText.replace(/[^0-9.]/g, '');
-      const target    = parseFloat(numStr);
+      const prefix  = rawText.replace(/[\d.]+/, '').replace(/\s/g, '');
+      const numStr  = rawText.replace(/[^0-9.]/g, '');
+      const target  = parseFloat(numStr);
 
       if (isNaN(target)) return;
 
-      // Rebuild element: text node + suffix span
       statEl.textContent = '';
       statEl.appendChild(document.createTextNode(`${prefix}0`));
       statEl.appendChild(suffixEl);
@@ -397,12 +351,56 @@ const StatCounter = (() => {
 })();
 
 /* ----------------------------------------------------------------
-   8. SMOOTH ANCHOR SCROLL
-   Intercepts all in-page anchor clicks and applies smooth scroll
-   with offset to account for the fixed header height.
+   8. THEME TOGGLE — dark / light mode
+---------------------------------------------------------------- */
+const ThemeToggle = (() => {
+  const STORAGE_KEY = 'agent-hub-theme';
+  const html        = document.documentElement;
+
+  // Buttons
+  const btnDesktop = document.getElementById('themeToggle');
+  const btnMobile  = document.getElementById('themeToggleMobile');
+
+  function getPreferred() {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    if (stored === 'light' || stored === 'dark') return stored;
+    // Respect OS preference
+    return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  }
+
+  function applyTheme(theme) {
+    html.setAttribute('data-theme', theme);
+    localStorage.setItem(STORAGE_KEY, theme);
+  }
+
+  function toggle() {
+    const current = html.getAttribute('data-theme');
+    applyTheme(current === 'dark' ? 'light' : 'dark');
+  }
+
+  function init() {
+    // Apply initial theme before paint
+    applyTheme(getPreferred());
+
+    if (btnDesktop) btnDesktop.addEventListener('click', toggle);
+    if (btnMobile)  btnMobile.addEventListener('click', toggle);
+
+    // Sync with OS preference changes
+    window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', (e) => {
+      if (!localStorage.getItem(STORAGE_KEY)) {
+        applyTheme(e.matches ? 'light' : 'dark');
+      }
+    });
+  }
+
+  return { init };
+})();
+
+/* ----------------------------------------------------------------
+   9. SMOOTH ANCHOR SCROLL
 ---------------------------------------------------------------- */
 const SmoothScroll = (() => {
-  const HEADER_OFFSET = 80; // px
+  const HEADER_OFFSET = 80;
 
   function handleAnchorClick(e) {
     const href = e.currentTarget.getAttribute('href');
@@ -427,9 +425,10 @@ const SmoothScroll = (() => {
 })();
 
 /* ----------------------------------------------------------------
-   9. INIT — Boot all modules on DOMContentLoaded
+   10. INIT — Boot all modules on DOMContentLoaded
 ---------------------------------------------------------------- */
 document.addEventListener('DOMContentLoaded', () => {
+  ThemeToggle.init();   // Must init first (sets theme before paint)
   Nav.init();
   ScrollReveal.init();
   FAQ.init();

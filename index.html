@@ -1,18 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="he" dir="rtl" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Agent Hub – The professional logistics infrastructure for serious dropshippers." />
-  <title>Agent Hub | Professional Dropshipping Ecosystem</title>
+  <meta name="description" content="Agent Hub – תשתית הלוגיסטיקה המקצועית לדרופשיפרים רציניים." />
+  <title>Agent Hub | מערכת דרופשיפינג מקצועית</title>
 
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
-  <!-- Google Fonts: Inter -->
+  <!-- Google Fonts: Heebo (Hebrew + Latin) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -31,16 +31,21 @@
 
       <!-- Desktop Links -->
       <ul class="nav-links" id="navLinks">
-        <li><a href="#solution">Solution</a></li>
-        <li><a href="#ecosystem">Ecosystem</a></li>
-        <li><a href="#process">How It Works</a></li>
-        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#solution">הפתרון</a></li>
+        <li><a href="#ecosystem">מערכת אקולוגית</a></li>
+        <li><a href="#process">איך זה עובד</a></li>
+        <li><a href="#faq">שאלות נפוצות</a></li>
       </ul>
 
-      <!-- CTA + Hamburger -->
+      <!-- CTA + Theme Toggle + Hamburger -->
       <div class="nav-actions">
-        <a href="#cta" class="btn btn-primary btn-sm">Get Started</a>
-        <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <!-- Theme Toggle -->
+        <button class="theme-toggle" id="themeToggle" aria-label="החלף מצב תצוגה">
+          <i class="fa-solid fa-moon theme-icon-dark"></i>
+          <i class="fa-solid fa-sun theme-icon-light"></i>
+        </button>
+        <a href="#cta" class="btn btn-primary btn-sm">התחל עכשיו</a>
+        <button class="hamburger" id="hamburger" aria-label="פתח תפריט" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
       </div>
@@ -50,11 +55,21 @@
   <!-- Mobile Drawer -->
   <div class="mobile-drawer" id="mobileDrawer">
     <ul>
-      <li><a href="#solution" class="drawer-link">Solution</a></li>
-      <li><a href="#ecosystem" class="drawer-link">Ecosystem</a></li>
-      <li><a href="#process" class="drawer-link">How It Works</a></li>
-      <li><a href="#faq" class="drawer-link">FAQ</a></li>
-      <li><a href="#cta" class="btn btn-primary drawer-cta">Get Started</a></li>
+      <li><a href="#solution" class="drawer-link">הפתרון</a></li>
+      <li><a href="#ecosystem" class="drawer-link">מערכת אקולוגית</a></li>
+      <li><a href="#process" class="drawer-link">איך זה עובד</a></li>
+      <li><a href="#faq" class="drawer-link">שאלות נפוצות</a></li>
+      <li>
+        <div class="drawer-bottom">
+          <button class="theme-toggle theme-toggle--drawer" id="themeToggleMobile" aria-label="החלף מצב תצוגה">
+            <i class="fa-solid fa-moon theme-icon-dark"></i>
+            <i class="fa-solid fa-sun theme-icon-light"></i>
+            <span class="theme-toggle-label-dark">מצב לילה</span>
+            <span class="theme-toggle-label-light">מצב יום</span>
+          </button>
+          <a href="#cta" class="btn btn-primary drawer-cta">התחל עכשיו</a>
+        </div>
+      </li>
     </ul>
   </div>
 
@@ -73,31 +88,31 @@
         <!-- Eyebrow badge -->
         <div class="hero-badge reveal">
           <i class="fa-solid fa-bolt"></i>
-          <span>The Infrastructure Layer for Elite Dropshippers</span>
+          <span>שכבת התשתית לדרופשיפרים עילית</span>
         </div>
 
         <!-- Main headline -->
         <h1 class="hero-headline reveal">
-          Scale Beyond Limits.<br />
-          <span class="gradient-text">Built for the&nbsp;1%.</span>
+          צמח ללא גבולות.<br />
+          <span class="gradient-text">נבנה עבור ה-1%.</span>
         </h1>
 
         <!-- Sub-headline -->
         <p class="hero-subheadline reveal">
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
-          incididunt ut labore et dolore magna aliqua — your professional sourcing partner,
-          from day one to seven figures.
+          הפסיקו לבזבז זמן על ספקים גנריים ושרשראות אספקה לא אמינות.
+          Agent Hub הוא הפתרון המקצועי לדרופשיפרים שרוצים לפעול ברמה אחרת —
+          מהיום הראשון ועד שבע ספרות.
         </p>
 
         <!-- CTA cluster -->
         <div class="hero-cta-group reveal">
           <a href="#cta" class="btn btn-primary btn-lg">
-            <i class="fa-solid fa-arrow-right"></i>
-            Start Building Your Empire
+            <i class="fa-solid fa-arrow-left"></i>
+            התחל לבנות עכשיו
           </a>
           <a href="#solution" class="btn btn-ghost btn-lg">
             <i class="fa-solid fa-play"></i>
-            See How It Works
+            ראה איך זה עובד
           </a>
         </div>
 
@@ -105,17 +120,17 @@
         <div class="hero-trust reveal">
           <div class="trust-item">
             <i class="fa-solid fa-shield-halved"></i>
-            <span>Verified Partners</span>
+            <span>שותפים מאומתים</span>
           </div>
           <div class="trust-divider"></div>
           <div class="trust-item">
             <i class="fa-solid fa-globe"></i>
-            <span>Global Logistics</span>
+            <span>לוגיסטיקה גלובלית</span>
           </div>
           <div class="trust-divider"></div>
           <div class="trust-item">
             <i class="fa-solid fa-headset"></i>
-            <span>24/7 Support</span>
+            <span>תמיכה 24/7</span>
           </div>
         </div>
       </div>
@@ -125,22 +140,22 @@
         <div class="container hero-stats-inner">
           <div class="stat-item reveal">
             <span class="stat-number">500<span class="stat-plus">+</span></span>
-            <span class="stat-label">Active Partners</span>
+            <span class="stat-label">שותפים פעילים</span>
           </div>
           <div class="stat-divider"></div>
           <div class="stat-item reveal">
             <span class="stat-number">$12M<span class="stat-plus">+</span></span>
-            <span class="stat-label">GMV Processed</span>
+            <span class="stat-label">GMV שעובד</span>
           </div>
           <div class="stat-divider"></div>
           <div class="stat-item reveal">
-            <span class="stat-number">48<span class="stat-plus">h</span></span>
-            <span class="stat-label">Avg. Processing Time</span>
+            <span class="stat-number">48<span class="stat-plus">ש'</span></span>
+            <span class="stat-label">זמן עיבוד ממוצע</span>
           </div>
           <div class="stat-divider"></div>
           <div class="stat-item reveal">
             <span class="stat-number">98<span class="stat-plus">%</span></span>
-            <span class="stat-label">Satisfaction Rate</span>
+            <span class="stat-label">שביעות רצון</span>
           </div>
         </div>
       </div>
@@ -153,13 +168,13 @@
       <div class="container">
         <!-- Section header -->
         <div class="section-header reveal">
-          <span class="section-eyebrow">The Problem &amp; Solution</span>
+          <span class="section-eyebrow">הבעיה והפתרון</span>
           <h2 class="section-title">
-            Still Playing the <span class="gradient-text">Old Game?</span>
+            עדיין משחק <span class="gradient-text">בשיטה הישנה?</span>
           </h2>
           <p class="section-subtitle">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. The market has evolved —
-            your infrastructure should too.
+            השוק התפתח — התשתית שלך צריכה להתפתח איתו.
+            הפסיקו להסתפק בפחות ממה שהעסק שלכם מגיע לו.
           </p>
         </div>
 
@@ -172,33 +187,33 @@
               <div class="comparison-icon comparison-icon--old">
                 <i class="fa-solid fa-triangle-exclamation"></i>
               </div>
-              <h3>The Old Way</h3>
-              <span class="comparison-tag comparison-tag--old">AliExpress Limitations</span>
+              <h3>הדרך הישנה</h3>
+              <span class="comparison-tag comparison-tag--old">מגבלות AliExpress</span>
             </div>
             <ul class="comparison-list">
               <li class="comparison-list__item comparison-list__item--bad">
                 <i class="fa-solid fa-xmark"></i>
-                <span>Slow, unpredictable shipping windows (15–45 days)</span>
+                <span>זמני משלוח איטיים ולא צפויים (15–45 ימים)</span>
               </li>
               <li class="comparison-list__item comparison-list__item--bad">
                 <i class="fa-solid fa-xmark"></i>
-                <span>No dedicated account manager or personal support</span>
+                <span>אין מנהל חשבון ייעודי או תמיכה אישית</span>
               </li>
               <li class="comparison-list__item comparison-list__item--bad">
                 <i class="fa-solid fa-xmark"></i>
-                <span>Generic product sourcing with zero customization</span>
+                <span>מיסוד מוצרים גנרי ללא אפשרות התאמה</span>
               </li>
               <li class="comparison-list__item comparison-list__item--bad">
                 <i class="fa-solid fa-xmark"></i>
-                <span>Manual, error-prone order processing workflows</span>
+                <span>תהליכי עיבוד הזמנות ידניים ומועדים לשגיאות</span>
               </li>
               <li class="comparison-list__item comparison-list__item--bad">
                 <i class="fa-solid fa-xmark"></i>
-                <span>Poor dispute resolution and refund processes</span>
+                <span>פתרון מחלוקות לקוי ותהליכי החזר מסורבלים</span>
               </li>
               <li class="comparison-list__item comparison-list__item--bad">
                 <i class="fa-solid fa-xmark"></i>
-                <span>No analytics or performance tracking tools</span>
+                <span>אין כלי אנליטיקה או מעקב ביצועים</span>
               </li>
             </ul>
           </div>
@@ -215,33 +230,33 @@
               <div class="comparison-icon comparison-icon--new">
                 <i class="fa-solid fa-hexagon-nodes"></i>
               </div>
-              <h3>The Agent Hub Way</h3>
-              <span class="comparison-tag comparison-tag--new">Professional Infrastructure</span>
+              <h3>הדרך של Agent Hub</h3>
+              <span class="comparison-tag comparison-tag--new">תשתית מקצועית</span>
             </div>
             <ul class="comparison-list">
               <li class="comparison-list__item comparison-list__item--good">
                 <i class="fa-solid fa-check"></i>
-                <span>Express logistics with real-time tracking integration</span>
+                <span>לוגיסטיקה אקספרס עם שילוב מעקב בזמן אמת</span>
               </li>
               <li class="comparison-list__item comparison-list__item--good">
                 <i class="fa-solid fa-check"></i>
-                <span>Dedicated agent assigned to your store from day one</span>
+                <span>סוכן ייעודי המוקצה לחנות שלך מהיום הראשון</span>
               </li>
               <li class="comparison-list__item comparison-list__item--good">
                 <i class="fa-solid fa-check"></i>
-                <span>Custom packaging, branding &amp; white-label fulfillment</span>
+                <span>אריזה מותאמת, מיתוג ייחודי וביצוע white-label</span>
               </li>
               <li class="comparison-list__item comparison-list__item--good">
                 <i class="fa-solid fa-check"></i>
-                <span>Automated order management &amp; inventory sync</span>
+                <span>ניהול הזמנות אוטומטי וסנכרון מלאי</span>
               </li>
               <li class="comparison-list__item comparison-list__item--good">
                 <i class="fa-solid fa-check"></i>
-                <span>Full refund protection &amp; quality guarantee program</span>
+                <span>הגנת החזר מלאה ותוכנית ערובה לאיכות</span>
               </li>
               <li class="comparison-list__item comparison-list__item--good">
                 <i class="fa-solid fa-check"></i>
-                <span>Advanced dashboard with profit &amp; shipping analytics</span>
+                <span>דשבורד מתקדם עם אנליטיקות רווח ומשלוח</span>
               </li>
             </ul>
           </div>
@@ -256,30 +271,30 @@
     <section class="section ecosystem-section" id="ecosystem">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-eyebrow">The Ecosystem</span>
+          <span class="section-eyebrow">המערכת האקולוגית</span>
           <h2 class="section-title">
-            Every Tool You Need,<br />
-            <span class="gradient-text">In One Place.</span>
+            כל הכלים שאתה צריך,<br />
+            <span class="gradient-text">במקום אחד.</span>
           </h2>
           <p class="section-subtitle">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. A curated network of
-            best-in-class partners, fully integrated into the Agent Hub ecosystem.
+            רשת מאוצרת של שותפים מהשורה הראשונה, משולבת במלואה
+            במערכת האקולוגית של Agent Hub.
           </p>
         </div>
 
         <!-- Category tabs -->
         <div class="ecosystem-tabs reveal">
           <button class="eco-tab active" data-tab="logistics">
-            <i class="fa-solid fa-truck-fast"></i> Logistics
+            <i class="fa-solid fa-truck-fast"></i> לוגיסטיקה
           </button>
           <button class="eco-tab" data-tab="apps">
-            <i class="fa-solid fa-layer-group"></i> Apps &amp; Tools
+            <i class="fa-solid fa-layer-group"></i> אפליקציות
           </button>
           <button class="eco-tab" data-tab="marketing">
-            <i class="fa-solid fa-chart-line"></i> Marketing
+            <i class="fa-solid fa-chart-line"></i> שיווק
           </button>
           <button class="eco-tab" data-tab="finance">
-            <i class="fa-solid fa-coins"></i> Finance
+            <i class="fa-solid fa-coins"></i> פיננסים
           </button>
         </div>
 
@@ -292,9 +307,9 @@
               <i class="fa-solid fa-truck-fast"></i>
             </div>
             <h4>ExpressRoute Pro</h4>
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam.</p>
+            <p>פתרונות משלוח מהיר מסין לאירופה ואמריקה עם אחריות זמן אספקה ומעקב בזמן אמת.</p>
             <div class="partner-card__footer">
-              <span class="partner-tag">Shipping</span>
+              <span class="partner-tag">משלוח</span>
               <span class="partner-rating"><i class="fa-solid fa-star"></i> 4.9</span>
             </div>
           </div>
@@ -304,9 +319,9 @@
               <i class="fa-solid fa-warehouse"></i>
             </div>
             <h4>VaultFulfill</h4>
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quis nostrud exercitation ullamco.</p>
+            <p>מרכזי מימוש אסטרטגיים עם עיבוד הזמנות תוך 24 שעות ואחסנה מותאמת לנפח.</p>
             <div class="partner-card__footer">
-              <span class="partner-tag">Warehousing</span>
+              <span class="partner-tag">אחסנה</span>
               <span class="partner-rating"><i class="fa-solid fa-star"></i> 4.8</span>
             </div>
           </div>
@@ -316,9 +331,9 @@
               <i class="fa-solid fa-route"></i>
             </div>
             <h4>TrackLink Global</h4>
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis aute irure dolor in.</p>
+            <p>מעקב בזמן אמת על כל המשלוחים עם עדכוני סטטוס אוטומטיים ישירות ללקוח.</p>
             <div class="partner-card__footer">
-              <span class="partner-tag">Tracking</span>
+              <span class="partner-tag">מעקב</span>
               <span class="partner-rating"><i class="fa-solid fa-star"></i> 4.7</span>
             </div>
           </div>
@@ -329,9 +344,9 @@
               <i class="fa-solid fa-plug"></i>
             </div>
             <h4>AutoSync Suite</h4>
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Excepteur sint occaecat cupidatat.</p>
+            <p>אינטגרציה חלקה עם Shopify, WooCommerce וכל פלטפורמה מובילה — הכל מסונכרן אוטומטית.</p>
             <div class="partner-card__footer">
-              <span class="partner-tag">Automation</span>
+              <span class="partner-tag">אוטומציה</span>
               <span class="partner-rating"><i class="fa-solid fa-star"></i> 4.9</span>
             </div>
           </div>
@@ -341,9 +356,9 @@
               <i class="fa-solid fa-chart-pie"></i>
             </div>
             <h4>ProfitLens</h4>
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sunt in culpa qui officia.</p>
+            <p>דשבורד חכם עם ניתוח רווח-הפסד לכל מוצר, עמלת משלוח ותחזיות צמיחה.</p>
             <div class="partner-card__footer">
-              <span class="partner-tag">Analytics</span>
+              <span class="partner-tag">אנליטיקה</span>
               <span class="partner-rating"><i class="fa-solid fa-star"></i> 4.8</span>
             </div>
           </div>
@@ -353,9 +368,9 @@
               <i class="fa-solid fa-robot"></i>
             </div>
             <h4>OrderBot AI</h4>
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Deserunt mollit anim id est.</p>
+            <p>בוט AI לניהול הזמנות, עדכון לקוחות ופתרון בעיות אוטומטי — ללא התערבות ידנית.</p>
             <div class="partner-card__footer">
-              <span class="partner-tag">AI Tools</span>
+              <span class="partner-tag">כלי AI</span>
               <span class="partner-rating"><i class="fa-solid fa-star"></i> 4.7</span>
             </div>
           </div>
@@ -366,9 +381,9 @@
               <i class="fa-brands fa-meta"></i>
             </div>
             <h4>AdVault Agency</h4>
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Tempor incididunt ut labore.</p>
+            <p>ניהול מקצועי של קמפיינים ב-Meta, TikTok ו-Google עם אופטימיזציה ממוקדת לדרופשיפרים.</p>
             <div class="partner-card__footer">
-              <span class="partner-tag">Paid Ads</span>
+              <span class="partner-tag">פרסום ממומן</span>
               <span class="partner-rating"><i class="fa-solid fa-star"></i> 4.9</span>
             </div>
           </div>
@@ -378,9 +393,9 @@
               <i class="fa-solid fa-envelope-open-text"></i>
             </div>
             <h4>FlowMail Pro</h4>
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Dolore magna aliqua enim.</p>
+            <p>רצפי דוא"ל אוטומטיים להחזרת לקוחות, בנייית נאמנות ועלייה ב-LTV.</p>
             <div class="partner-card__footer">
-              <span class="partner-tag">Email Marketing</span>
+              <span class="partner-tag">אימייל מרקטינג</span>
               <span class="partner-rating"><i class="fa-solid fa-star"></i> 4.6</span>
             </div>
           </div>
@@ -390,9 +405,9 @@
               <i class="fa-solid fa-video"></i>
             </div>
             <h4>UGC Creator Hub</h4>
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quis nostrud exercitation laboris.</p>
+            <p>רשת יוצרי תוכן מקצועית ליצירת סרטוני UGC ממירים לכל מוצר ולכל שוק.</p>
             <div class="partner-card__footer">
-              <span class="partner-tag">Content</span>
+              <span class="partner-tag">תוכן</span>
               <span class="partner-rating"><i class="fa-solid fa-star"></i> 4.8</span>
             </div>
           </div>
@@ -403,9 +418,9 @@
               <i class="fa-solid fa-credit-card"></i>
             </div>
             <h4>PayFlow Business</h4>
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut aliquip ex ea commodo.</p>
+            <p>עיבוד תשלומים בינלאומי עם עמלות מינימליות, המרת מטבע וזמן מעבר מהיר.</p>
             <div class="partner-card__footer">
-              <span class="partner-tag">Payments</span>
+              <span class="partner-tag">תשלומים</span>
               <span class="partner-rating"><i class="fa-solid fa-star"></i> 4.9</span>
             </div>
           </div>
@@ -415,9 +430,9 @@
               <i class="fa-solid fa-file-invoice-dollar"></i>
             </div>
             <h4>TaxEdge Pro</h4>
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Reprehenderit in voluptate velit.</p>
+            <p>ניהול מס והתאמה לתקנות לחנויות דרופשיפינג בינלאומיות — בקלות ובאמינות.</p>
             <div class="partner-card__footer">
-              <span class="partner-tag">Tax &amp; Compliance</span>
+              <span class="partner-tag">מס ורגולציה</span>
               <span class="partner-rating"><i class="fa-solid fa-star"></i> 4.7</span>
             </div>
           </div>
@@ -427,9 +442,9 @@
               <i class="fa-solid fa-hand-holding-dollar"></i>
             </div>
             <h4>ScaleCapital</h4>
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Esse cillum dolore eu fugiat.</p>
+            <p>גישה למימון גמיש לדרופשיפרים שרוצים להאיץ צמיחה ללא אשראי בנקאי מסורתי.</p>
             <div class="partner-card__footer">
-              <span class="partner-tag">Funding</span>
+              <span class="partner-tag">מימון</span>
               <span class="partner-rating"><i class="fa-solid fa-star"></i> 4.8</span>
             </div>
           </div>
@@ -444,14 +459,14 @@
     <section class="section process-section" id="process">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-eyebrow">How It Works</span>
+          <span class="section-eyebrow">איך זה עובד</span>
           <h2 class="section-title">
-            From Sign-Up to<br />
-            <span class="gradient-text">Scale — In 4 Steps.</span>
+            מהרשמה ועד צמיחה —<br />
+            <span class="gradient-text">ב-4 שלבים.</span>
           </h2>
           <p class="section-subtitle">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Our streamlined onboarding
-            gets your operation live and optimized faster than any alternative.
+            הכניסה שלנו לפעילות מובנית ומהירה תביא את העסק שלך לאוויר
+            ומותאם בצורה הטובה ביותר, מהר יותר מכל חלופה אחרת.
           </p>
         </div>
 
@@ -465,10 +480,10 @@
             <div class="step-icon">
               <i class="fa-solid fa-user-plus"></i>
             </div>
-            <h4 class="step-title">Apply &amp; Onboard</h4>
+            <h4 class="step-title">הגש מועמדות</h4>
             <p class="step-desc">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim
-              veniam, quis nostrud exercitation ullamco laboris.
+              מלאו את טופס הבקשה הפשוט ותזכו לגישה מלאה לפלטפורמה
+              בתוך 24 שעות בלבד.
             </p>
           </div>
 
@@ -478,10 +493,10 @@
             <div class="step-icon">
               <i class="fa-solid fa-handshake"></i>
             </div>
-            <h4 class="step-title">Meet Your Agent</h4>
+            <h4 class="step-title">הכר את הסוכן שלך</h4>
             <p class="step-desc">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis aute irure dolor
-              in reprehenderit in voluptate velit esse.
+              מוקצה לך סוכן ייעודי המכיר את התחום שלך ויהיה נקודת
+              הקשר היחידה שלך לכל עניין.
             </p>
           </div>
 
@@ -491,10 +506,10 @@
             <div class="step-icon">
               <i class="fa-solid fa-gears"></i>
             </div>
-            <h4 class="step-title">Connect &amp; Integrate</h4>
+            <h4 class="step-title">חבר ושלב</h4>
             <p class="step-desc">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Excepteur sint
-              occaecat cupidatat non proident, sunt in culpa.
+              חיבור חלק של החנות שלך לפלטפורמה עם אינטגרציות מוכנות
+              מראש לכל הפלטפורמות המובילות.
             </p>
           </div>
 
@@ -504,10 +519,10 @@
             <div class="step-icon">
               <i class="fa-solid fa-rocket"></i>
             </div>
-            <h4 class="step-title">Launch &amp; Scale</h4>
+            <h4 class="step-title">השק ותגדל</h4>
             <p class="step-desc">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla pariatur
-              excepteur sint occaecat cupidatat non proident.
+              המערכת פועלת על אוטופיילוט בעוד אתה מתמקד בשיווק
+              ובניית המותג שלך.
             </p>
           </div>
         </div>
@@ -520,10 +535,10 @@
     <section class="section features-section">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-eyebrow">Core Features</span>
+          <span class="section-eyebrow">יתרונות מרכזיים</span>
           <h2 class="section-title">
-            Infrastructure Built for<br />
-            <span class="gradient-text">Serious Operators.</span>
+            תשתית שנבנתה<br />
+            <span class="gradient-text">למפעילים רציניים.</span>
           </h2>
         </div>
 
@@ -532,11 +547,11 @@
             <div class="bento-card__icon">
               <i class="fa-solid fa-bolt-lightning"></i>
             </div>
-            <h3>Hyper-Fast Processing</h3>
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua, ut enim ad minim.</p>
+            <h3>עיבוד מהיר במיוחד</h3>
+            <p>עיבוד הזמנות ממוצע של 48 שעות בלבד — מחצי מהזמן של כל מתחרה בשוק. הערכות מהירות, אספקה מהירה, לקוחות מרוצים.</p>
             <div class="bento-card__visual bento-card__visual--speed">
               <div class="speed-bar"><div class="speed-fill"></div></div>
-              <span>Avg. 48h Processing</span>
+              <span>ממוצע עיבוד 48 שעות</span>
             </div>
           </div>
 
@@ -544,32 +559,32 @@
             <div class="bento-card__icon">
               <i class="fa-solid fa-shield-halved"></i>
             </div>
-            <h3>Quality Guarantee</h3>
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quis nostrud exercitation.</p>
+            <h3>ערובת איכות</h3>
+            <p>כל מוצר עובר בקרת איכות קפדנית לפני המשלוח. אחריות מלאה ותהליך החזר פשוט וללא כאבי ראש.</p>
           </div>
 
           <div class="bento-card reveal">
             <div class="bento-card__icon">
               <i class="fa-solid fa-chart-line"></i>
             </div>
-            <h3>Real-Time Analytics</h3>
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut aliquip ex ea commodo.</p>
+            <h3>אנליטיקה בזמן אמת</h3>
+            <p>מעקב מלא אחר כל הזמנה, רווח ומדד ביצועים — הכל בדשבורד אחד מרכזי ונגיש.</p>
           </div>
 
           <div class="bento-card reveal">
             <div class="bento-card__icon">
               <i class="fa-solid fa-box-open"></i>
             </div>
-            <h3>Custom Branding</h3>
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis aute irure dolor in.</p>
+            <h3>מיתוג מותאם</h3>
+            <p>אריזה ייחודית, כרטיסי תודה ומשלוח white-label שמחזקים את המותג שלך בכל משלוח.</p>
           </div>
 
           <div class="bento-card bento-card--wide reveal">
             <div class="bento-card__icon">
               <i class="fa-solid fa-globe"></i>
             </div>
-            <h3>Global Shipping Network</h3>
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Our carrier network spans 180+ countries with negotiated enterprise rates, ensuring your customers receive orders fast, every time.</p>
+            <h3>רשת משלוח גלובלית</h3>
+            <p>רשת מוביל הנפרסת על פני 180+ מדינות עם תעריפים ארגוניים מוסכמים, המבטיחה שהלקוחות שלך מקבלים הזמנות מהר, בכל פעם ובכל מקום.</p>
             <div class="bento-globe">
               <i class="fa-solid fa-earth-americas"></i>
               <div class="globe-pulse"></div>
@@ -586,21 +601,21 @@
     <section class="section testimonials-section">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-eyebrow">Testimonials</span>
+          <span class="section-eyebrow">המלצות</span>
           <h2 class="section-title">
-            Trusted by <span class="gradient-text">Top Operators.</span>
+            נסמכים על ידי <span class="gradient-text">המפעילים הטובים ביותר.</span>
           </h2>
         </div>
 
         <div class="testimonials-grid">
           <div class="testimonial-card reveal">
-            <div class="testimonial-quote"><i class="fa-solid fa-quote-left"></i></div>
-            <p>"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation."</p>
+            <div class="testimonial-quote"><i class="fa-solid fa-quote-right"></i></div>
+            <p>״Agent Hub שינה לחלוטין את אופן הפעולה של העסק שלי. מזמן העיבוד ועד לאיכות המוצרים — הכל ברמה אחרת לגמרי. היום אני עושה $50K+ בחודש עם הרבה פחות כאבי ראש.״</p>
             <div class="testimonial-author">
-              <div class="author-avatar">JD</div>
+              <div class="author-avatar">יד</div>
               <div class="author-info">
-                <strong>Jordan D.</strong>
-                <span>7-Figure Dropshipper</span>
+                <strong>יואב ד.</strong>
+                <span>דרופשיפר 7 ספרות</span>
               </div>
               <div class="testimonial-stars">
                 <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
@@ -611,13 +626,13 @@
           </div>
 
           <div class="testimonial-card reveal">
-            <div class="testimonial-quote"><i class="fa-solid fa-quote-left"></i></div>
-            <p>"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor."</p>
+            <div class="testimonial-quote"><i class="fa-solid fa-quote-right"></i></div>
+            <p>״הסוכן הייעודי שלי הוא נכס אמיתי — מגיב תוך דקות, פותר בעיות לפני שאני בכלל יודעת עליהן. לא הייתי חוזרת לעבוד עם AliExpress לעולם.״</p>
             <div class="testimonial-author">
-              <div class="author-avatar author-avatar--2">SM</div>
+              <div class="author-avatar author-avatar--2">שמ</div>
               <div class="author-info">
-                <strong>Sofia M.</strong>
-                <span>E-Commerce Brand Owner</span>
+                <strong>שרה מ.</strong>
+                <span>בעלת מותג אי-קומרס</span>
               </div>
               <div class="testimonial-stars">
                 <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
@@ -628,13 +643,13 @@
           </div>
 
           <div class="testimonial-card reveal">
-            <div class="testimonial-quote"><i class="fa-solid fa-quote-left"></i></div>
-            <p>"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."</p>
+            <div class="testimonial-quote"><i class="fa-solid fa-quote-right"></i></div>
+            <p>״ייעצתי לדרופשיפרים שנים, ו-Agent Hub היא ההמלצה הראשונה שאני נותן לכולם. רמת הפרופסיונליות פשוט לא קיימת בשום מקום אחר.״</p>
             <div class="testimonial-author">
-              <div class="author-avatar author-avatar--3">RK</div>
+              <div class="author-avatar author-avatar--3">רכ</div>
               <div class="author-info">
-                <strong>Raj K.</strong>
-                <span>DTC Scaling Consultant</span>
+                <strong>רון כ.</strong>
+                <span>יועץ DTC בכיר</span>
               </div>
               <div class="testimonial-stars">
                 <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
@@ -653,13 +668,12 @@
     <section class="section faq-section" id="faq">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-eyebrow">FAQ</span>
+          <span class="section-eyebrow">שאלות נפוצות</span>
           <h2 class="section-title">
-            Common <span class="gradient-text">Questions.</span>
+            שאלות <span class="gradient-text">נפוצות.</span>
           </h2>
           <p class="section-subtitle">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Can't find what you're
-            looking for? Reach out to our team directly.
+            לא מצאת מה שחיפשת? פנה לצוות שלנו ישירות ונשמח לעזור.
           </p>
         </div>
 
@@ -667,61 +681,61 @@
 
           <div class="faq-item">
             <button class="faq-question" aria-expanded="false">
-              <span>What makes Agent Hub different from a standard sourcing agent?</span>
+              <span>במה Agent Hub שונה מסוכן מקור רגיל?</span>
               <i class="fa-solid fa-chevron-down faq-chevron"></i>
             </button>
             <div class="faq-answer">
-              <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit.</p>
+              <p>Agent Hub אינו רק שירות מקור מוצרים — אנחנו שכבת תשתית מלאה. בניגוד לסוכנים רגילים, אנו מציעים סוכן ייעודי, ניהול הזמנות אוטומטי, אינטגרציות עם הפלטפורמות הגדולות, לוגיסטיקה אקספרס ודשבורד אנליטיקה מתקדם — הכל תחת קורת גג אחת.</p>
             </div>
           </div>
 
           <div class="faq-item">
             <button class="faq-question" aria-expanded="false">
-              <span>What order volume do I need to qualify for Agent Hub?</span>
+              <span>איזה נפח הזמנות אני צריך כדי להתקבל?</span>
               <i class="fa-solid fa-chevron-down faq-chevron"></i>
             </button>
             <div class="faq-answer">
-              <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium.</p>
+              <p>אנחנו עובדים עם מפעילים מהרמה הבינונית ועד לחנויות 7 ספרות. בקשות מוגשות ונבדקות בנפרד, אך בדרך כלל אנחנו מתחילים לעבוד עם חנויות שמעבדות לפחות 50 הזמנות בחודש.</p>
             </div>
           </div>
 
           <div class="faq-item">
             <button class="faq-question" aria-expanded="false">
-              <span>Which e-commerce platforms does Agent Hub integrate with?</span>
+              <span>עם אילו פלטפורמות Agent Hub מתחבר?</span>
               <i class="fa-solid fa-chevron-down faq-chevron"></i>
             </button>
             <div class="faq-answer">
-              <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.</p>
+              <p>Agent Hub תומך בכל הפלטפורמות המובילות: Shopify, WooCommerce, BigCommerce, Wix eCommerce ועוד. האינטגרציה מתבצעת בתוך שעות ספורות בסיוע הסוכן הייעודי שלך.</p>
             </div>
           </div>
 
           <div class="faq-item">
             <button class="faq-question" aria-expanded="false">
-              <span>How does the quality control process work?</span>
+              <span>כיצד עובד תהליך בקרת האיכות?</span>
               <i class="fa-solid fa-chevron-down faq-chevron"></i>
             </button>
             <div class="faq-answer">
-              <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid ex ea commodi consequatur? Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse.</p>
+              <p>כל הזמנה עוברת בדיקה פיזית של שלושה שלבים לפני היציאה מהמחסן: בדיקת מוצר, בדיקת אריזה ובדיקת תיוג. במידה ומתגלה פגם — ההזמנה מוחלפת ללא עלות נוספת.</p>
             </div>
           </div>
 
           <div class="faq-item">
             <button class="faq-question" aria-expanded="false">
-              <span>What are the pricing and fee structures?</span>
+              <span>מהו מבנה התמחור?</span>
               <i class="fa-solid fa-chevron-down faq-chevron"></i>
             </button>
             <div class="faq-answer">
-              <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint.</p>
+              <p>אין עמלות הגדרה ואין חוזים קבועים. אנו עובדים על בסיס עמלה לפי הזמנה, שמבוססת על נפח הפעילות. לאחר הצטרפות תוכל לראות את כל המחירים בדשבורד שלך בצורה שקופה לחלוטין.</p>
             </div>
           </div>
 
           <div class="faq-item">
             <button class="faq-question" aria-expanded="false">
-              <span>Can I migrate from my existing agent without downtime?</span>
+              <span>האם ניתן לעבור מסוכן קיים ללא השבתה?</span>
               <i class="fa-solid fa-chevron-down faq-chevron"></i>
             </button>
             <div class="faq-answer">
-              <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam libero tempore, cum soluta nobis est eligendi optio cumque nihil impedit quo minus id quod maxime placeat facere possimus, omnis voluptas assumenda est.</p>
+              <p>בהחלט. יש לנו פרוטוקול מעבר מובנה שמאפשר מעבר הדרגתי תוך 48–72 שעות, ללא השבתת חנות. הסוכן הייעודי שלך מנהל את כל תהליך המעבר מקצה לקצה.</p>
             </div>
           </div>
 
@@ -741,34 +755,33 @@
         <div class="cta-inner reveal">
           <div class="cta-badge">
             <i class="fa-solid fa-rocket"></i>
-            <span>Limited Spots Available</span>
+            <span>מקומות מוגבלים</span>
           </div>
 
           <h2 class="cta-headline">
-            Ready to Operate at<br />
-            <span class="gradient-text">the Next Level?</span>
+            מוכן לפעול<br />
+            <span class="gradient-text">ברמה הבאה?</span>
           </h2>
 
           <p class="cta-subtext">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Join the ecosystem
-            that's powering the next generation of elite e-commerce operators.
-            No contracts. No setup fees. Just results.
+            הצטרף למערכת האקולוגית שמניעה את הדור הבא של מפעילי
+            אי-קומרס עילית. ללא חוזים. ללא עמלות הגדרה. רק תוצאות.
           </p>
 
           <div class="cta-actions">
             <a href="#" class="btn btn-primary btn-xl">
-              <i class="fa-solid fa-arrow-right"></i>
-              Apply for Access Now
+              <i class="fa-solid fa-arrow-left"></i>
+              הגש מועמדות עכשיו
             </a>
             <a href="#" class="btn btn-outline btn-xl">
               <i class="fa-solid fa-calendar-days"></i>
-              Book a Strategy Call
+              קבע שיחת אסטרטגיה
             </a>
           </div>
 
           <p class="cta-disclaimer">
             <i class="fa-solid fa-lock"></i>
-            No credit card required &nbsp;·&nbsp; Response within 24 hours &nbsp;·&nbsp; Cancel anytime
+            ללא כרטיס אשראי &nbsp;·&nbsp; מענה תוך 24 שעות &nbsp;·&nbsp; ביטול בכל עת
           </p>
         </div>
       </div>
@@ -786,7 +799,7 @@
           <i class="fa-solid fa-hexagon-nodes"></i>
           <span>Agent<strong>Hub</strong></span>
         </a>
-        <p>The professional logistics infrastructure for elite dropshippers and DTC brands.</p>
+        <p>תשתית לוגיסטיקה מקצועית לדרופשיפרים ומותגי DTC עילית.</p>
         <div class="footer-socials">
           <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
           <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
@@ -797,30 +810,30 @@
 
       <div class="footer-links">
         <div class="footer-col">
-          <h5>Platform</h5>
+          <h5>פלטפורמה</h5>
           <ul>
-            <li><a href="#">Features</a></li>
-            <li><a href="#">Ecosystem</a></li>
-            <li><a href="#">Integrations</a></li>
-            <li><a href="#">Pricing</a></li>
+            <li><a href="#">תכונות</a></li>
+            <li><a href="#">מערכת אקולוגית</a></li>
+            <li><a href="#">אינטגרציות</a></li>
+            <li><a href="#">תמחור</a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h5>Company</h5>
+          <h5>חברה</h5>
           <ul>
-            <li><a href="#">About Us</a></li>
-            <li><a href="#">Blog</a></li>
-            <li><a href="#">Careers</a></li>
-            <li><a href="#">Press</a></li>
+            <li><a href="#">אודות</a></li>
+            <li><a href="#">בלוג</a></li>
+            <li><a href="#">קריירה</a></li>
+            <li><a href="#">עיתונות</a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h5>Support</h5>
+          <h5>תמיכה</h5>
           <ul>
-            <li><a href="#">Help Center</a></li>
-            <li><a href="#">Contact</a></li>
-            <li><a href="#">Status</a></li>
-            <li><a href="#">Community</a></li>
+            <li><a href="#">מרכז עזרה</a></li>
+            <li><a href="#">צור קשר</a></li>
+            <li><a href="#">סטטוס</a></li>
+            <li><a href="#">קהילה</a></li>
           </ul>
         </div>
       </div>
@@ -828,18 +841,18 @@
 
     <div class="footer-bottom">
       <div class="container footer-bottom-inner">
-        <p>&copy; 2025 Agent Hub. All rights reserved.</p>
+        <p>&copy; 2025 Agent Hub. כל הזכויות שמורות.</p>
         <div class="footer-legal">
-          <a href="#">Privacy Policy</a>
-          <a href="#">Terms of Service</a>
-          <a href="#">Cookie Settings</a>
+          <a href="#">מדיניות פרטיות</a>
+          <a href="#">תנאי שימוש</a>
+          <a href="#">הגדרות עוגיות</a>
         </div>
       </div>
     </div>
   </footer>
 
   <!-- Back to top button -->
-  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+  <button class="back-to-top" id="backToTop" aria-label="חזור לראש הדף">
     <i class="fa-solid fa-chevron-up"></i>
   </button>
 
